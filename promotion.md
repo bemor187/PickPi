@@ -26,10 +26,11 @@ v0.1 software is complete and tested in **simulation only**. It has **not** run 
 
 ## Next up
 
-1. Measure the real arm's link lengths, gear ratios and joint directions, and put them in `config/arm.yaml` (the shipped values are placeholders).
-2. Wire the Mega and RAMPS with external NEMA23/24 drivers, then flash the firmware.
-3. Do the first real pick-and-place at low speed.
-4. Record the sort demo and the voice demo videos.
+1. Export printable STLs from the BetaBots STEP/Inventor CAD (upstream never published V4 STLs).
+2. Measure the real arm's link lengths, gear ratios and joint directions, and put them in `config/arm.yaml` (the shipped values are placeholders).
+3. Wire the Mega and RAMPS with external NEMA23/24 drivers, then flash the firmware.
+4. Do the first real pick-and-place at low speed.
+5. Record the sort demo and the voice demo videos.
 
 ## Brag points (true today)
 

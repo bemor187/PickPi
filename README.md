@@ -120,6 +120,10 @@ tests/             pytest suite
 
 ## Known limits / roadmap
 
+Full status, verified findings and roadmap: [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md). CAD work order: [`docs/CAD_EXPORT_SPEC.md`](docs/CAD_EXPORT_SPEC.md).
+
+- The BetaBots repo has **no STL files for the V4 arm** (STEP and Inventor files only); export is in progress.
+
 - Not yet validated on hardware; all arm numbers are placeholders until measured.
 - No homing switches/encoder feedback yet — the arm must start in the home pose (the V4 BOM has 5 magnetic encoders; reading them is the next step).
 - Grasp height is per-label from config (no depth camera).
