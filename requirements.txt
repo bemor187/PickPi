@@ -1,0 +1,6 @@
+numpy
+opencv-contrib-python-headless>=4.8   # or apt: python3-opencv (needs aruco)
+pyyaml
+pyserial
+# Pi camera: sudo apt install python3-picamera2  (not pip)
+# tests: pytest

@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+config/calibration.yaml
+config/calibration_check.jpg
+config/snapshot.jpg
+markers/
+models/*.onnx
+*.jpg
+!docs/*.jpg

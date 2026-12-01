@@ -1,0 +1,56 @@
+# Camera + detection config.
+
+camera:
+  source: auto          # auto | picam | usb
+  usb_index: 0
+  width: 1280
+  height: 720
+
+# Calibration: print the 4 ArUco markers (python -m betabots_vision markers)
+# and tape them flat on the table. Measure the CENTER of each marker in the
+# arm frame (mm, origin = base center on the table, +X forward, +Y left).
+calibration:
+  aruco_dict: DICT_4X4_50
+  markers:              # id: [x_mm, y_mm]
+    0: [200, 250]
+    1: [500, 250]
+    2: [500, -250]
+    3: [200, -250]
+  file: calibration.yaml   # saved homography (relative to this config dir)
+
+detector: color         # color | yolo
+
+color:
+  min_area: 600         # px^2, drop specks
+  max_area: 60000
+  blur: 5
+  # HSV ranges (OpenCV: H 0-179, S/V 0-255). Tune under your lighting with
+  #   python -m betabots_vision hsv <x> <y>   (prints HSV at a pixel)
+  ranges:
+    red:
+      - [[0, 120, 70], [8, 255, 255]]
+      - [[170, 120, 70], [179, 255, 255]]
+    green:
+      - [[40, 80, 50], [85, 255, 255]]
+    blue:
+      - [[95, 120, 50], [130, 255, 255]]
+    yellow:
+      - [[20, 120, 100], [35, 255, 255]]
+
+yolo:
+  # Export on your PC:  yolo export model=yolov8n.pt format=onnx imgsz=320
+  # then copy yolov8n.onnx onto the Pi.
+  model: models/yolov8n.onnx
+  imgsz: 320
+  conf: 0.4
+  nms: 0.45
+  classes: []           # empty = all COCO classes; or e.g. ["cup", "bottle"]
+
+llm:
+  # OpenAI-compatible endpoint (LM Studio default). Used only by the "say" command.
+  url: http://localhost:1234/v1/chat/completions
+  model: local-model
+  timeout: 20
+
+stream:
+  port: 8080            # MJPEG preview at http://<pi>:8080/

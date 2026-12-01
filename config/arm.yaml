@@ -1,0 +1,102 @@
+# BetaBots V4 (Green) arm config.
+#
+# !!! MEASURE YOUR BUILD. !!!
+# The repo has CAD only, no firmware or published link lengths, so every
+# number marked GUESS below is a placeholder. Wrong numbers = arm misses
+# the object (or hits the table). Check each one before running on hardware.
+#
+# Frame: origin = center of the base on the table surface.
+#   +X forward (away from base, toward the camera's workspace)
+#   +Y left
+#   +Z up
+# All lengths in mm, angles in degrees.
+
+links:
+  base_height: 200      # GUESS: table surface -> shoulder pitch axis
+  upper_arm: 300        # GUESS: shoulder axis -> elbow axis
+  forearm: 300          # GUESS: elbow axis -> wrist pitch axis
+  tool: 150             # GUESS: wrist pitch axis -> grasp point between fingers
+
+# Joint angle convention used by the IK (before offsets):
+#   base:        0 = facing +X, positive = counter-clockwise seen from above
+#   shoulder:    angle of upper arm from horizontal (90 = straight up)
+#   elbow:       forearm angle relative to upper arm (0 = straight in line)
+#   wrist_pitch: tool angle relative to forearm (0 = in line)
+#   wrist_roll:  rotation about the tool axis
+#
+# motor_deg = direction * (ik_deg - home_deg)   -> steps = motor_deg * steps_per_deg
+# "home_deg" is the IK angle the joint is at when you power on / send zero (Z).
+# Default home pose: base facing +X, upper arm straight up, forearm horizontal
+# forward, tool pointing straight down.
+joints:
+  base:
+    motor_steps: 200
+    microsteps: 16
+    gear_ratio: 3.75     # GUESS from BOM pulleys (Z16 -> Z60). Verify.
+    direction: 1
+    home_deg: 0
+    min_deg: -150
+    max_deg: 150
+  shoulder:
+    motor_steps: 200
+    microsteps: 16
+    gear_ratio: 3.0      # GUESS (T5 Z16 -> Z48). Verify.
+    direction: 1
+    home_deg: 90
+    min_deg: 10
+    max_deg: 170
+  elbow:
+    motor_steps: 200
+    microsteps: 16
+    gear_ratio: 3.0      # GUESS (T5 Z16 -> Z48). Verify.
+    direction: 1
+    home_deg: -90
+    min_deg: -160
+    max_deg: 20
+  wrist_pitch:
+    motor_steps: 200
+    microsteps: 16
+    gear_ratio: 2.75     # GUESS (T2.5 Z16 -> Z44). Verify.
+    direction: 1
+    home_deg: -90
+    min_deg: -135
+    max_deg: 135
+  wrist_roll:
+    motor_steps: 200
+    microsteps: 16
+    gear_ratio: 3.75     # GUESS (T2.5 Z16 -> Z60). Verify.
+    direction: 1
+    home_deg: 0
+    min_deg: -180
+    max_deg: 180
+
+# If your wrist is belt-differential (both wrist motors move for pitch AND roll),
+# set true: motor3 = pitch + roll, motor4 = pitch - roll.
+wrist_differential: false
+
+# Hard safety box for the grasp point. Any target outside is refused.
+workspace:
+  x: [120, 550]
+  y: [-350, 350]
+  z: [5, 450]
+
+motion:
+  speed: 40            # 1-100, passed to firmware as % of max speed
+  hover_height: 80     # mm above grasp height for approach/retreat
+  descent_steps: 5     # Cartesian waypoints on the vertical drop
+
+gripper:
+  open: 100            # 0-100
+  closed: 15
+
+# Where to drop things. Per-label bins; "default" catches everything else.
+bins:
+  red:     {x: 150, y: 280, z: 60}
+  green:   {x: 250, y: 300, z: 60}
+  blue:    {x: 150, y: -280, z: 60}
+  yellow:  {x: 250, y: -300, z: 60}
+  default: {x: 200, y: 300, z: 60}
+
+# Grasp height above the table for each label (about half the object height).
+grasp_z:
+  default: 15
