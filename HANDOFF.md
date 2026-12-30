@@ -1,5 +1,7 @@
 # HANDOFF
 
+**Claim rule (owner, 2026-12-30):** before changing any file, check open issues and PRs for an active `CLAIM` comment on it and post your own `CLAIM` comment first. The first claim on a file wins; if it is taken, pick another task. Rules: `AGENT_CLAIMS.md`. Shared logs (`HANDOFF.md`, `promotion.md`) are never claimed: add only your own entry.
+
 **Standing rule for every agent:** before starting, read `docs/PROJECT_STATUS.md`. After each work session:
 1. Update `docs/PROJECT_STATUS.md` with new verified facts, phase status and open questions.
 2. Update `promotion.md` with what changed, what works, what's next, and honest limits.
