@@ -40,10 +40,22 @@ home pose where the arm is **out of the camera's view**.
 
 ## Install (Pi 5, Raspberry Pi OS Bookworm)
 
+Recommended: the one-command installer.
+
+```bash
+git clone https://github.com/bemor187/PickPi && cd PickPi
+bash scripts/install.sh
+```
+
+It installs the apt packages, creates `.venv` with `--system-site-packages` (so `picamera2` stays visible), checks `cv2.aruco` and installs `opencv-contrib-python-headless` into the venv if needed, adds you to `dialout` for the Arduino serial port, and runs `python -m betabots_vision --help` as a smoke test. Add `--dry-run` to print the commands without running them. It is safe to run twice.
+
+Or do the steps by hand:
+
 ```bash
 sudo apt install -y python3-picamera2 python3-opencv python3-yaml python3-serial
 git clone https://github.com/bemor187/PickPi && cd PickPi
-python3 -c "import cv2; cv2.aruco"   # must not error; else: pip install opencv-contrib-python-headless
+python3 -m venv --system-site-packages .venv
+.venv/bin/python -c "import cv2; cv2.aruco"   # must not error; else: .venv/bin/python -m pip install opencv-contrib-python-headless
 ```
 
 Flash `firmware/betabots_controller/betabots_controller.ino` from the Arduino IDE
